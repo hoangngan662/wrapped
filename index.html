@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MY YEAR WITH BEX — 2026 WRAPPED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+<style>
+:root{--wine:#8e1c2c;--red:#d72638;--cream:#fff4e8;--ink:#211719;--muted:#806f70;--line:#eadbd7}
+*{box-sizing:border-box} body{margin:0;background:#f5eee9;color:var(--ink);font-family:"DM Sans",sans-serif}
+button,input,textarea{font:inherit} button{cursor:pointer}
+.shell{min-height:100vh;background:radial-gradient(circle at 80% 5%,#f6dadd 0,transparent 30%),linear-gradient(135deg,#fffaf5,#f2e8e2)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px max(22px,calc((100vw - 1120px)/2));font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--wine)}
+.brandmark{display:flex;gap:9px;align-items:center}.mark{width:27px;height:27px;border:1px solid var(--wine);border-radius:50%;display:grid;place-items:center;font-family:Georgia;font-size:15px}
+main{max-width:1120px;margin:auto;padding:28px 22px 70px}
+.hero{min-height:72vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:800;color:var(--red)}
+h1{font:800 clamp(48px,8vw,96px)/.92 "Playfair Display",serif;letter-spacing:-.055em;margin:18px 0;color:var(--wine)}
+.hero p{font-size:16px;line-height:1.7;color:var(--muted);max-width:470px}
+.hero-art{aspect-ratio:4/5;border-radius:220px 220px 18px 18px;background:linear-gradient(145deg,#b52a3e,#5d1424);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff4e8;text-align:center;box-shadow:0 25px 70px #7d1b2b30}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff55;border-radius:50%;width:75%;aspect-ratio:1}
+.hero-art:after{width:110%;}.hero-art .arttext{position:relative;z-index:1}.arttext strong{display:block;font:700 clamp(38px,5vw,66px)/.95 "Playfair Display";}.arttext span{display:block;margin-top:18px;font-size:10px;letter-spacing:.25em}
+.btn{border:0;border-radius:999px;padding:15px 24px;background:var(--wine);color:white;font-weight:800;letter-spacing:.06em;box-shadow:0 8px 20px #8e1c2c25;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#681321}.btn.secondary{background:#fff;color:var(--wine);border:1px solid var(--line);box-shadow:none}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.progress-wrap{max-width:760px;margin:0 auto 24px}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:9px}.progress{height:5px;background:#eadbd7;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--red);width:0;transition:.3s}
+.panel{max-width:760px;margin:auto;background:#fffdfb;border:1px solid #f0e5df;border-radius:26px;padding:clamp(22px,5vw,48px);box-shadow:0 18px 60px #5d14240c}
+.step-kicker{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--red)} h2{font:700 clamp(34px,6vw,54px)/1.02 "Playfair Display";color:var(--wine);margin:13px 0}
+.subtitle{color:var(--muted);line-height:1.65;margin:0 0 27px}
+.field{width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:var(--red);box-shadow:0 0 0 3px #d7263815}
+textarea.field{min-height:130px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.choice{border:1px solid var(--line);background:#fff;border-radius:16px;padding:0;text-align:left;overflow:hidden;transition:.18s;position:relative}
+.choice:hover{transform:translateY(-2px);border-color:#c77b84}.choice.selected{border:2px solid var(--red);box-shadow:0 0 0 3px #d7263814}
+.choice .thumb{height:125px;background:linear-gradient(135deg,#f4d8d8,#9f2639);display:grid;place-items:center;color:#fff;font:700 30px "Playfair Display"}
+.choice .label{display:block;padding:12px 14px;font-weight:800;font-size:13px}.choice .sub{display:block;padding:0 14px 13px;color:var(--muted);font-size:11px}
+.check{position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--wine);display:grid;place-items:center;font-size:13px;font-weight:900}
+.upload{border:1.5px dashed #cdaeb0;border-radius:18px;padding:25px;text-align:center;background:#fff9f7}
+.upload input{max-width:100%;margin:12px auto}.upload img{max-width:100%;max-height:320px;object-fit:contain;border-radius:12px;margin-top:12px}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:30px}.actions .right{display:flex;gap:10px}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+.result-head{text-align:center;margin:10px 0 25px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.recap-card{width:100%;aspect-ratio:9/16;max-width:300px;margin:auto;background:linear-gradient(155deg,#8e1c2c,#3c101b);color:#fff4e8;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 35px #50121e25}
+.recap-card:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff35;border-radius:50%;right:-110px;top:15%}.recap-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff25;border-radius:50%;left:-95px;bottom:10%}
+.card-content{position:relative;z-index:1}.card-label{font-size:9px;letter-spacing:.22em;font-weight:800;opacity:.8}.card-title{font:700 36px/.98 "Playfair Display";margin:12px 0 18px}.card-big{font:800 58px/.9 "Playfair Display"}.card-small{font-size:12px;line-height:1.5;opacity:.9}.card-photo{width:100%;height:180px;object-fit:cover;border:5px solid #fff4e8;margin:8px 0}.card-footer{font-size:8px;letter-spacing:.2em;opacity:.75;position:relative;z-index:1}
+.result-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:28px 0}
+.hidden{display:none!important}
+
+/* Wrapped-inspired motion layer */
+.shell{overflow:hidden;position:relative}
+.shell:before,.shell:after{content:"";position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(2px);opacity:.28}
+.shell:before{width:34vw;height:34vw;min-width:220px;min-height:220px;right:-12vw;top:18vh;background:radial-gradient(circle,#e6a0a8,transparent 68%);animation:orbFloat 11s ease-in-out infinite alternate}
+.shell:after{width:30vw;height:30vw;min-width:200px;min-height:200px;left:-13vw;bottom:4vh;background:radial-gradient(circle,#c9a5b0,transparent 68%);animation:orbFloat 13s ease-in-out infinite alternate-reverse}
+.topbar,main{position:relative;z-index:1}
+@keyframes orbFloat{from{transform:translate3d(0,-18px,0) scale(.94)}to{transform:translate3d(22px,24px,0) scale(1.08)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(42px) rotate(1deg)}to{opacity:1;transform:translateX(0) rotate(0)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 #d7263820}50%{box-shadow:0 0 0 13px #d7263800}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes shimmer{0%{background-position:150% 0}100%{background-position:-150% 0}}
+.hero-copy>*{animation:fadeUp .7s both}
+.hero-copy .eyebrow{animation-delay:.08s}.hero-copy h1{animation-delay:.16s}.hero-copy p{animation-delay:.25s}.hero-copy .btn{animation-delay:.34s}
+.hero-art{animation:fadeUp .9s .12s both,bob 5s 1s ease-in-out infinite}
+.hero-art:before{animation:spinSlow 32s linear infinite}.hero-art:after{animation:spinSlow 42s linear infinite reverse}
+.panel{animation:fadeUp .42s ease both}
+.panel.changing{animation:slideIn .42s cubic-bezier(.2,.75,.25,1) both}
+.panel.changing .choice{animation:fadeUp .35s both}.panel.changing .choice:nth-child(2){animation-delay:.04s}.panel.changing .choice:nth-child(3){animation-delay:.08s}.panel.changing .choice:nth-child(4){animation-delay:.12s}.panel.changing .choice:nth-child(5){animation-delay:.16s}.panel.changing .choice:nth-child(6){animation-delay:.2s}
+.choice .thumb{background-size:200% 200%;background-image:linear-gradient(135deg,#f3c8cd,#a82b40,#531526,#e7a7ae);animation:shimmer 8s linear infinite}
+.choice.selected{border-color:var(--red)}
+.progress span{position:relative;overflow:hidden}.progress span:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff90,transparent);transform:translateX(-100%);animation:shimmer 2.4s infinite}
+.recap-card{animation:fadeUp .65s both;transition:transform .25s}.recap-card:nth-child(2){animation-delay:.08s}.recap-card:nth-child(3){animation-delay:.16s}.recap-card:nth-child(4){animation-delay:.24s}.recap-card:nth-child(5){animation-delay:.32s}
+.recap-card:hover{transform:translateY(-5px) rotate(-.5deg)}
+.recap-card:before{animation:spinSlow 35s linear infinite}.recap-card:after{animation:spinSlow 28s linear infinite reverse}
+.card-big{animation:fadeUp .8s .2s both}
+.btn{position:relative;overflow:hidden}.btn:after{content:"";position:absolute;top:-60%;left:-60%;width:35%;height:220%;background:#ffffff35;transform:rotate(25deg);transition:left .55s}.btn:hover:after{left:130%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+@media(max-width:700px){.hero{grid-template-columns:1fr;min-height:auto;padding:40px 0}.hero-art{max-width:300px;margin:auto;width:80%;aspect-ratio:1/1;border-radius:50%}.hero-copy{text-align:center}.hero-copy p{margin:0 auto 24px}.cards{grid-template-columns:1fr}.recap-card{max-width:270px}.grid{gap:9px}.choice .thumb{height:100px}}
+#result{--slide:min(78vw,clamp(260px,55svh,360px))}
+main:has(#result:not(.hidden)){padding-top:0}
+.result-head{margin:0 0 14px}
+.result-head h2{font-size:clamp(26px,4vw,38px);margin:6px 0}
+.viewer{overflow:hidden;max-width:520px;margin:auto;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.cards{display:flex;width:var(--slide);margin:auto;gap:14px;transition:transform .36s cubic-bezier(.22,.75,.25,1)}
+.viewer.dragging{cursor:grabbing}
+.dragging .cards{transition:none}
+.cards .recap-card{flex:0 0 100%;max-width:none;min-width:0;margin:0;animation:none;transform:none;box-shadow:none;overflow-wrap:anywhere;padding:7%;transition:opacity .25s}
+.cards .recap-card[aria-hidden=true]{opacity:.45}
+.cards .card-big{animation:none;margin-bottom:12px}
+.cards .card-photo{height:auto;aspect-ratio:1;pointer-events:none}
+.viewer-nav,.dots{display:flex;align-items:center;justify-content:center}
+.viewer-nav{gap:18px;margin:10px auto}
+.viewer-nav button{display:grid;place-items:center;background:transparent;border:0;color:var(--wine);padding:0;cursor:pointer}
+.viewer-nav .arrow{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;font:24px/1 Arial;background:#ffffff85}
+.arrow:disabled{opacity:.35;cursor:default}
+.dots button{width:24px;height:38px}
+.dots button:before{content:"";width:7px;height:7px;border-radius:8px;background:#cfb6b6;transition:width .2s}
+.dots [aria-current=true]:before{width:20px;background:var(--wine)}
+#result .result-tools{margin:12px 0}
+@media(max-width:360px),(max-height:640px){
+ .cards .card-title{font-size:28px}.cards .card-big{font-size:42px}.cards .card-small{font-size:11px}
+}
+@media(min-width:768px){
+ main:has(#result:not(.hidden)){max-width:none;padding:0 0 18px}
+ #result{--slide:clamp(260px,calc(56.25svh - 155px),390px)}
+ .viewer{max-width:calc(5 * var(--slide) + 100px);mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
+ .cards{gap:12px;transition:none}
+ .slide-frame{flex:0 0 100%;min-width:0;transition:transform .36s ease}
+ .slide-frame .recap-card{height:100%;width:100%;padding:7%}
+ .slide-frame[data-distance="1"] .recap-card{opacity:.72;cursor:pointer}
+ .slide-frame[data-distance="2"] .recap-card{opacity:.4;cursor:pointer}
+ .dragging .slide-frame,.slide-frame.wrap{transition:none}
+ #result .note{margin:6px 16px}
+}
+@media(max-width:767.98px){.slide-frame{display:contents}}
+#squareCrop{display:block;width:min(100%,330px);height:auto;margin:12px auto;touch-action:none;cursor:grab}
+#squareCrop:active{cursor:grabbing}
+.zoom{display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px}
+.zoom input{margin:10px 0;accent-color:var(--wine);width:50%}
+#picturePreview button{background:none;border:none;text-decoration:underline;color:var(--wine);padding:10px;cursor:pointer}
+.cards .recap-card{padding:0}
+.cards .recap-card:before,.cards .recap-card:after{display:none}
+.cards .recap-card canvas{position:absolute;inset:0;width:100%;height:100%}
+.event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.event-grid h3{grid-column:1/-1;margin:12px 0 2px;color:var(--wine)}
+.event-grid button{display:flex;align-items:center;gap:10px;text-align:left;background:white;border:1px solid var(--line);padding:6px;border-radius:12px;font:600 14px Arial;cursor:pointer}
+.event-grid button[aria-pressed=true]{background:#ffe2ed;border-color:#e91972;box-shadow:0 0 8px #ff69ab70}
+.event-grid button[aria-pressed=true]:after{content:"♥";margin-left:auto;color:#d71662}
+.event-grid small{display:block;color:var(--wine)}
+.choice .thumb{height:auto;aspect-ratio:1;background:var(--photos) center/cover;animation:none}
+.event-grid i{background-size:cover;background-image:var(--photos);flex:none;width:44px;height:44px;border-radius:8px}
+.field{font-family:"Be Vietnam Pro",Arial,sans-serif}
+</style>
+<script src="be-vietnam.js"></script>
+<script src="default-photo.js"></script>
+<script src="cover-art.js"></script>
+<script src="stage-art.js"></script>
+<script src="look-art.js"></script>
+<script src="track-art.js"></script>
+<script src="picture-art.js"></script>
+<script src="letter-art.js"></script>
+<script src="keepsakes.js"></script>
+<script src="journey-art.js"></script>
+<script src="journey-events.js"></script>
+<script src="journey.js"></script>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brandmark"><span class="mark">H</span> H3T · ONLY FOR BEX</div><span>2026 WRAPPED</span></header>
+<main>
+<section id="landing" class="hero">
+ <div class="hero-copy"><div class="eyebrow">A YEAR IN OUR LITTLE UNIVERSE</div><h1>MY YEAR<br>WITH BEX</h1><p>365 ngày, vô vàn kỷ niệm. Cùng nhìn lại một năm bạn đã đồng hành với Cường Bạch và tạo nên bản recap của riêng mình nhé.</p><button class="btn" id="startBtn">CREATE YOUR RECAP&nbsp; →</button><div class="note">Một trải nghiệm lưu giữ kỷ niệm · Không cần đăng nhập</div></div>
+ <div class="hero-art"><div class="arttext"><strong>365<br>DAYS</strong><span>COUNTLESS MEMORIES · ONE BEX</span></div></div>
+</section>
+<section id="wizard" class="hidden">
+ <div class="progress-wrap"><div class="progress-meta"><span id="stepLabel">01 / 07</span><span id="stepName">YOUR NAME</span></div><div class="progress"><span id="progressBar"></span></div></div>
+ <div class="panel">
+  <div class="step-kicker" id="kicker">CHAPTER 01</div><h2 id="question">What should we call you?</h2><p class="subtitle" id="description">Tên hoặc nickname sẽ xuất hiện trên bộ ảnh recap của bạn.</p>
+  <div id="content"></div>
+  <div class="actions"><button class="btn secondary" id="backBtn">← BACK</button><div class="right"><button class="btn" id="nextBtn">CONTINUE →</button></div></div>
+ </div>
+</section>
+<section id="result" class="hidden">
+ <div class="result-head"><div class="eyebrow" id="positionLabel" aria-live="polite"></div><h2>Your 2026 with BEX</h2></div>
+ <div class="viewer" id="viewer" tabindex="0" role="region" aria-label="Vuốt ngang hoặc dùng phím mũi tên để xem ảnh recap">
+  <div class="cards" id="recapCards"></div>
+ </div>
+ <div class="viewer-nav">
+  <button class="arrow" id="prevSlide" aria-label="Ảnh trước">‹</button>
+  <div class="dots" id="slideDots"></div>
+  <button class="arrow" id="nextSlide" aria-label="Ảnh tiếp theo">›</button>
+ </div>
+ <div class="result-tools"><button class="btn" id="downloadCurrent">DOWNLOAD PNG</button><button class="btn secondary" id="restartBtn">START AGAIN</button></div>
+ <p class="note" style="text-align:center">Ảnh được tạo ngay trên thiết bị của bạn. Tên, ảnh tải lên và lời nhắn không được gửi lên hệ thống thống kê.</p>
+</section>
+</main>
+</div>
+<script>
+document.documentElement.style.setProperty("--photos","url("+defaultPhoto+")");
+const stages=[
+ {id:"s1",name:"KOSMIK CONCERT",detail:"Live performance",emoji:"✦"},
+ {id:"s2",name:"OSUN FEST",detail:"Festival stage",emoji:"♫"},
+ {id:"s3",name:"SO WHAT!?",detail:"UPRIZE performance",emoji:"✧"},
+ {id:"s4",name:"THĂNG",detail:"Album stage",emoji:"❋"}
+];
+const looks=[
+ {id:"l1",name:"THE CHERRY LOOK",detail:"Red mood",emoji:"✦"},
+ {id:"l2",name:"THE WHITE LOOK",detail:"Pure & classic",emoji:"✧"},
+ {id:"l3",name:"THE STAGE LOOK",detail:"Performance fit",emoji:"♫"},
+ {id:"l4",name:"THE CASUAL LOOK",detail:"Off-duty BEX",emoji:"❋"}
+];
+const songs=["SO WHAT!?","THĂNG","FREAKER"];
+
+const steps=[
+ {name:"YOUR NAME",title:"What should we call you?",desc:"Tên hoặc nickname sẽ xuất hiện trên bộ ảnh recap. Thông tin này chỉ nằm trên thiết bị của bạn.",type:"name"},
+ {name:"YOUR JOURNEY",title:"Where did your year take you?",desc:"Chọn tất cả sự kiện bạn đã tham gia trong năm 2026.",type:"events"},
+ {name:"STAGE OF THE YEAR",title:"The stage that stole your heart.",desc:"Chọn một sân khấu yêu thích nhất năm.",type:"stage"},
+ {name:"LOOK OF THE YEAR",title:"Which BEX look is your favorite?",desc:"Chọn một tạo hình bạn yêu thích nhất.",type:"look"},
+ {name:"SONG OF THE YEAR",title:"Your soundtrack of 2026.",desc:"Chọn một ca khúc đồng hành cùng bạn.",type:"song"},
+ {name:"PICTURE OF THE YEAR",title:"One picture, a thousand feelings.",desc:"Tải lên bức ảnh Cường Bạch mà bạn yêu thích nhất. Ảnh chỉ được xử lý trên trình duyệt.",type:"picture"},
+ {name:"LETTER FOR BEX",title:"A little note for BEX.",desc:"Nếu muốn, hãy để lại một lời nhắn dành cho Cường.",type:"letter"}
+];
+let index=0;
+const data={name:"",events:[],stage:null,look:null,song:"",picture:null,letter:""};
+const $=id=>document.getElementById(id);
+function show(which){["landing","wizard","result"].forEach(x=>$(x).classList.toggle("hidden",x!==which));window.scrollTo({top:0,behavior:"smooth"})}
+function start(){index=0;show("wizard");renderStep()}
+function renderStep(animate=true){
+ const s=steps[index];$("stepLabel").textContent=String(index+1).padStart(2,"0")+" / 07";$("stepName").textContent=s.name;$("progressBar").style.width=((index+1)/7*100)+"%";$("kicker").textContent="CHAPTER "+String(index+1).padStart(2,"0");$("question").textContent=s.title;$("description").textContent=s.desc;$("backBtn").disabled=index===0;$("nextBtn").textContent=index===6?"CREATE MY RECAP →":"CONTINUE →";
+ const panel=document.querySelector(".panel");panel.classList.remove("changing");void panel.offsetWidth;if(animate)panel.classList.add("changing");else panel.classList.remove("changing");const c=$("content");c.innerHTML="";
+ if(s.type==="name"){const input=document.createElement("input");input.className="field";input.placeholder="Tên / nickname của bạn";input.maxLength=28;input.value=data.name;input.oninput=e=>data.name=e.target.value;c.append(input);input.focus()}
+ if(s.type==="events")renderEventChoices(c);
+ if(s.type==="stage"){const g=makeGrid();stages.forEach(o=>g.append(choiceCard(o.name,o.detail,o.emoji,data.stage===o.id,()=>{data.stage=o.id;renderStep(false)})));c.append(g)}
+ if(s.type==="look"){const g=makeGrid();looks.forEach(o=>g.append(choiceCard(o.name,o.detail,o.emoji,data.look===o.id,()=>{data.look=o.id;renderStep(false)})));c.append(g)}
+ if(s.type==="song"){const g=makeGrid();songs.forEach((o,i)=>g.append(choiceCard(o,"UPRIZE · 2026",["♫","✦","✧"][i],data.song===o,()=>{data.song=o;renderStep(false)})));c.append(g)}
+ if(s.type==="picture")renderPicture(c);
+ if(s.type==="letter"){
+  const t=document.createElement("textarea"),n=document.createElement("div");
+  t.className="field";t.placeholder="Dear BEX,...";t.maxLength=500;t.value=data.letter;
+  n.className="note";
+  function updateLetter(){
+   data.letter=t.value;
+   n.textContent=t.value.length+" / "+t.maxLength+" ký tự · Không bắt buộc";
+  }
+  t.oninput=updateLetter;updateLetter();c.append(t,n);
+ }
+}
+function makeGrid(){const g=document.createElement("div");g.className="grid";return g}
+function choiceCard(title,sub,emoji,selected,fn){const b=document.createElement("button");b.className="choice"+(selected?" selected":"");b.innerHTML='<span class="thumb"></span><span class="label"></span><span class="sub"></span>'+(selected?'<span class="check">✓</span>':'');b.querySelector(".label").textContent=title;b.querySelector(".sub").textContent=sub;b.onclick=fn;return b}
+let crop=null;
+function renderPicture(parent){
+ const wrap=document.createElement("div");
+ wrap.className="upload";
+ wrap.innerHTML='<label for="pictureInput"><strong>UPLOAD YOUR PICTURE</strong></label><p class="note">JPG, PNG hoặc WebP · Tối đa 10 MB · Khung vuông 1:1</p><input id="pictureInput" type="file" accept="image/jpeg,image/png,image/webp"><div id="picturePreview" aria-live="polite">Chọn ảnh ngang, dọc hoặc vuông để căn vào khung.</div>';
+ parent.append(wrap);
+ const input=$("pictureInput"),preview=$("picturePreview");
+ input.onchange=async()=>{
+  const file=input.files[0];
+  if(!file)return;
+  input.value="";
+  if(file.size>10*1024*1024)return alert("Ảnh tối đa 10 MB nhé!");
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type))return alert("Vui lòng chọn JPG, PNG hoặc WebP.");
+  const image=new Image(),url=URL.createObjectURL(file);
+  input.disabled=$("nextBtn").disabled=$("backBtn").disabled=true;
+  try{
+   image.src=url;
+   await image.decode();
+   crop={image,x:image.naturalWidth/2,y:image.naturalHeight/2,zoom:1};
+   data.picture=null;
+   edit();
+  }catch{alert("Không đọc được ảnh. Bạn chọn ảnh khác nhé.")}
+  finally{
+   URL.revokeObjectURL(url);
+   input.disabled=$("nextBtn").disabled=$("backBtn").disabled=false;
+  }
+ };
+ function edit(){
+  preview.innerHTML='<p class="note">Kéo ảnh để căn khung. Bấm Continue để lưu phần đang thấy.</p><canvas id="squareCrop" width="1080" height="1080" tabindex="0" aria-label="Khung ảnh vuông. Dùng phím mũi tên để căn ảnh."></canvas><label class="zoom">Thu phóng <input type="range" min="1" max="4" step="0.01" id="zoom"></label><button type="button" id="centerPhoto">Căn lại</button><button type="button" id="removePic">Xóa ảnh</button>';
+  const canvas=$("squareCrop"),ctx=canvas.getContext("2d"),zoom=$("zoom");
+  const {image}=crop,w=image.naturalWidth,h=image.naturalHeight;
+  let side,drag;
+  zoom.value=crop.zoom;
+  function draw(){
+   side=Math.min(w,h)/crop.zoom;
+   crop.x=Math.max(side/2,Math.min(w-side/2,crop.x));
+   crop.y=Math.max(side/2,Math.min(h-side/2,crop.y));
+   ctx.fillStyle="#fff4e8";
+   ctx.fillRect(0,0,1080,1080);
+   ctx.drawImage(image,crop.x-side/2,crop.y-side/2,side,side,0,0,1080,1080);
+  }
+  zoom.oninput=()=>{crop.zoom=Number(zoom.value);draw()};
+  canvas.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   canvas.setPointerCapture(e.pointerId);
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  };
+  canvas.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return;
+   const ratio=side/canvas.getBoundingClientRect().width;
+   crop.x+=(drag.x-e.clientX)*ratio;crop.y+=(drag.y-e.clientY)*ratio;
+   drag.x=e.clientX;drag.y=e.clientY;draw();
+  };
+  canvas.onlostpointercapture=()=>{drag=null};
+  canvas.onkeydown=e=>{
+   const delta={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+   if(!delta)return;
+   e.preventDefault();crop.x+=delta[0]*side*.03;crop.y+=delta[1]*side*.03;draw();
+  };
+  $("centerPhoto").onclick=()=>{crop.x=w/2;crop.y=h/2;crop.zoom=1;zoom.value=1;draw()};
+  $("removePic").onclick=()=>{crop=null;data.picture=null;renderStep(false)};
+  draw();
+ }
+ if(crop)edit();
+}
+function valid(){if(index===0&&!data.name.trim()){alert("Bạn nhập tên hoặc nickname trước nhé!");return false}if(index===2&&!data.stage){alert("Hãy chọn sân khấu yêu thích.");return false}if(index===3&&!data.look){alert("Hãy chọn tạo hình yêu thích.");return false}if(index===4&&!data.song){alert("Hãy chọn ca khúc yêu thích.");return false}return true}
+
+let touchStartX=0;
+document.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener("touchend",e=>{if($("wizard").classList.contains("hidden"))return;const dx=e.changedTouches[0].screenX-touchStartX;if(dx < -90 && valid()){if(index<6){index++;renderStep()}else generateRecap()}else if(dx>90 && index>0){index--;renderStep()}},{passive:true});
+$("startBtn").onclick=start;$("backBtn").onclick=()=>{if(index>0){index--;renderStep()}};$("nextBtn").onclick=()=>{if(!valid())return;if(index===5 && crop)data.picture=$("squareCrop").toDataURL("image/png");if(index<6){index++;renderStep()}else generateRecap()};
+function generateRecap(){show("result");const selectedStage=stages.find(x=>x.id===data.stage)?.name||"—";const selectedLook=looks.find(x=>x.id===data.look)?.name||"—";const cardDefs=[
+ {label:"2026 WITH BEX RECAP",title:data.name||"BEX LOVER",big:"2026",small:"365 DAYS · COUNTLESS MEMORIES",extra:""},
+ {label:"JOURNEY · 01–06",title:"01–06",big:"",small:"",extra:""},
+ {label:"JOURNEY · 07–12",title:"07–12",big:"",small:"",extra:""},
+ {label:"STAGE OF THE YEAR",title:selectedStage,big:"✦",small:"MY FAVORITE STAGE · 2026",extra:""},
+ {label:"LOOK OF THE YEAR",title:selectedLook,big:"✧",small:"MY FAVORITE LOOK · 2026",extra:""},
+ {label:"TRACK OF THE YEAR",title:data.song,big:"♫",small:"MY SOUNDTRACK · 2026",extra:""},
+ {label:"PICTURE OF THE YEAR",title:"A MOMENT TO KEEP",big:"♡",small:"THE PICTURE YOU CHOSE",extra:"picture"},
+ {label:"A LETTER TO BEX",title:"DEAR BEX,",big:"♡",small:escapeHtml(data.letter)||"Thank you for being part of my year.",extra:""}
+];
+const container=$("recapCards");container.innerHTML="";
+cardDefs.forEach((d,i)=>{const el=document.createElement("div");el.className="recap-card";el.id="recap-"+i;let middle=d.extra==="picture"?(data.picture?'<img class="card-photo" src="'+data.picture+'">':'<div class="card-photo" style="display:grid;place-items:center;font-size:45px">♡</div>'):'<div class="card-small">'+d.extra+'</div>';el.innerHTML='<div class="card-content"><div class="card-label">'+d.label+'</div><div class="card-title">'+escapeHtml(d.title)+'</div><div class="card-big">'+d.big+'</div><div class="card-small">'+d.small+'</div>'+middle+'</div><div class="card-footer">H3T · ONLY FOR CƯỜNG BẠCH · 2026</div>';container.append(el)});
+ setupViewer();
+ renderCover(data.name.trim().normalize("NFC"));
+ renderJourney(new Set(data.events));
+ renderFavorite(3,selectedStage,stageArt,"Stage","#cf8aff");
+ renderFavorite(4,selectedLook,lookArt,"Look","#87eaff");
+ renderFavorite(5,data.song,trackArt,"Track","#93ffab");
+ renderKeepsakes(data.picture||defaultPhoto,data.letter,data.name);
+}
+const defaultImageReady=new Promise((resolve,reject)=>{
+ const photo=new Image();
+ photo.onload=()=>resolve(photo);
+ photo.onerror=reject;
+ photo.src=defaultPhoto;
+});
+function renderFavorite(index,name,art,category,glow){
+ const card=$("recap-"+index),bg=new Image();
+ card.artReady=Promise.all([defaultImageReady,new Promise((resolve,reject)=>{
+  bg.onload=resolve;
+  bg.onerror=reject;
+  bg.src=art;
+ })]).then(([photo])=>{
+  const canvas=document.createElement("canvas");
+  canvas.width=1080;canvas.height=1920;
+  canvas.setAttribute("role","img");
+  canvas.setAttribute("aria-label",category+" of the Year · "+name);
+  const ctx=canvas.getContext("2d");
+  ctx.drawImage(bg,0,0);
+  ctx.save();
+  ctx.shadowColor=glow;ctx.shadowBlur=34;
+  ctx.fillStyle="white";
+  ctx.fillRect(128,552,824,824);
+  ctx.shadowBlur=0;
+  ctx.drawImage(photo,140,564,800,800);
+  ctx.restore();
+  ctx.fillStyle="white";ctx.textAlign="center";
+  ctx.font="bold 118px Arial";
+  ctx.fillText(name,540,1530,940);
+  ctx.font="italic 52px Georgia";
+  ctx.fillText("My favorite "+category.toLowerCase()+" · 2026",540,1635);
+  card.replaceChildren(canvas);
+  return canvas;
+ }).catch(error=>{console.error(error);return null});
+}
+function renderCover(name){
+ const card=$("recap-0");
+ const canvas=document.createElement("canvas");
+ canvas.width=1080;canvas.height=1920;
+ const label=/['’]s$/i.test(name)?name:name+"’s";
+ canvas.setAttribute("role","img");
+ canvas.setAttribute("aria-label",label+" 2026 Recap with BEX");
+ const image=new Image();
+ image.src=coverArt;
+ card.artReady=Promise.all([image.decode(),vietnamReady]).then(()=>{
+  const ctx=canvas.getContext("2d");
+  ctx.drawImage(image,0,0);
+  ctx.fillStyle="#fff";
+  ctx.textAlign="center";
+  let size=154;
+  const setFont=()=>{ctx.font=vnFont(size,600)};
+  setFont();
+  size=Math.min(size,Math.floor(size*870/ctx.measureText(label).width));
+  setFont();
+  const m=ctx.measureText(label);
+  ctx.fillText(label,540,380+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+  card.replaceChildren(canvas);
+  return canvas;
+ }).catch(()=>null);
+}
+async function artPNG(card){
+ const canvas=await card.artReady;
+ if(!canvas)throw new Error("Recap unavailable");
+ return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+}
+const viewer=$("viewer"), track=$("recapCards"), dots=$("slideDots");
+const wideViewer=matchMedia("(min-width:768px)");
+let currentSlide=0, drag=null;
+function setupViewer(){
+ dots.replaceChildren();
+ Array.from(track.children).forEach((card,i)=>{
+  const frame=document.createElement("div");
+  frame.className="slide-frame";
+  card.replaceWith(frame);
+  frame.append(card);
+  const dot=document.createElement("button");
+  dot.setAttribute("aria-label","Ảnh "+(i+1)+" · "+card.querySelector(".card-label").textContent);
+  dot.onclick=()=>goToSlide(i);
+  dots.append(dot);
+ });
+ goToSlide(0);
+ viewer.focus({preventScroll:true});
+}
+function moveTrack(offset=0){
+ const step=track.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap);
+ track.style.transform="translateX("+(offset-(wideViewer.matches?0:currentSlide*step))+"px)";
+ const count=track.children.length;
+ Array.from(track.children).forEach((frame,k)=>{
+  if(!wideViewer.matches){frame.style.transform="";return}
+  const half=Math.floor(count/2);
+  const pos=(k-currentSlide+count+half)%count-half;
+  frame.classList.toggle("wrap",frame.dataset.pos===undefined || Math.abs(pos-Number(frame.dataset.pos))>half);
+  frame.dataset.pos=pos;
+  frame.dataset.distance=Math.abs(pos);
+  frame.style.transform="translateX("+((pos-k)*step)+"px) scale("+(1-.08*Math.abs(pos))+")";
+ });
+}
+function goToSlide(i){
+ const count=track.children.length;
+ currentSlide=wideViewer.matches?(i+count)%count:Math.max(0,Math.min(count-1,i));
+ moveTrack();
+ Array.from(track.children).forEach((card,k)=>{
+  card.firstElementChild.setAttribute("aria-hidden",k!==currentSlide);
+  dots.children[k].setAttribute("aria-current",k===currentSlide);
+ });
+ $("positionLabel").textContent="YOUR RECAP · "+(currentSlide+1)+" / "+count;
+ $("prevSlide").disabled=!wideViewer.matches && currentSlide===0;
+ $("nextSlide").disabled=!wideViewer.matches && currentSlide===count-1;
+}
+$("prevSlide").onclick=()=>goToSlide(currentSlide-1);
+$("nextSlide").onclick=()=>goToSlide(currentSlide+1);
+$("result").addEventListener("keydown",e=>{
+ if(e.key!=="ArrowLeft" && e.key!=="ArrowRight")return;
+ e.preventDefault();
+ goToSlide(currentSlide+(e.key==="ArrowLeft"?-1:1));
+});
+viewer.onpointerdown=e=>{
+ if(!e.isPrimary || e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,frame:e.target.closest(".slide-frame")};
+ viewer.setPointerCapture(e.pointerId);
+ viewer.classList.add("dragging");
+};
+viewer.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x;
+ const edge=(currentSlide===0 && dx>0)||(currentSlide===track.children.length-1 && dx<0);
+ moveTrack(edge&&!wideViewer.matches?dx*.2:dx);
+};
+viewer.onpointerup=viewer.onlostpointercapture=viewer.onpointercancel=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const dx=e.type==="pointerup"?e.clientX-drag.x:0;
+ const clicked=wideViewer.matches && e.type==="pointerup" && Math.abs(dx)<8 && drag.frame;
+ drag=null;
+ viewer.classList.remove("dragging");
+ if(clicked)return goToSlide(Array.from(track.children).indexOf(clicked));
+ goToSlide(currentSlide-(Math.abs(dx)>35?Math.sign(dx):0));
+};
+window.addEventListener("resize",()=>{
+ if(!$("result").classList.contains("hidden")){goToSlide(currentSlide)}
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("downloadCurrent").onclick=async()=>{
+ const slide=currentSlide;
+ const card=$("recap-"+slide);
+ const btn=$("downloadCurrent");
+ if(!card.artReady&&!window.htmlToImage){alert("Cần kết nối Internet để tải thư viện xuất ảnh. Vui lòng thử lại khi có mạng.");return}
+ btn.disabled=true;
+ btn.textContent="PREPARING...";
+ try{
+  const blob=card.artReady?await artPNG(card):await htmlToImage.toBlob(card,{
+   pixelRatio:3,cacheBust:true,style:{opacity:"1",transition:"none"}
+  });
+  if(!blob)throw new Error("PNG export failed");
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(blob);
+  link.download="MY_YEAR_WITH_BEX_2026_"+String(slide+1).padStart(2,"0")+".png";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ }catch(error){
+  console.error(error);
+  alert("Chưa xuất được ảnh. Bạn thử lại nhé.");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="DOWNLOAD PNG";
+ }
+};
+$("restartBtn").onclick=()=>{crop=null;Object.assign(data,{name:"",events:[],stage:null,look:null,song:"",picture:null,letter:""});show("landing")};
+</script>
+</body></html>
